@@ -30,7 +30,8 @@
   .ld-word span{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .3s}
 
   /* ---------- nav ---------- */
-  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,48px);color:#fff;transition:color .5s, background .5s}
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,48px);color:#fff;transition:color .5s, background .5s;text-shadow:0 1px 12px rgba(40,50,70,.5)}
+  nav.on-map{text-shadow:none}
   nav.on-map{color:var(--ink);background:linear-gradient(#f6f0e4ee,#f6f0e400)}
   .brand{font-family:var(--serif);font-size:26px;letter-spacing:.05em;text-decoration:none}
   .links{display:flex;gap:28px;font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
@@ -174,7 +175,7 @@ const PLACES = [
 /* ---------- framing: cover-fit a 16:9 frame, pan toward the site on tall screens ---------- */
 /* phones (portrait) get the vertical Higgsfield set: 9:16 film + map with the runway running top to bottom */
 const VERT = matchMedia('(max-aspect-ratio: 4/5)').matches;
-const AR = VERT ? 9/16 : 16/9, FOCUS = VERT ? {x:.45, y:.5} : {x:.345, y:.45};
+const AR = VERT ? 9/16 : 16/9, FOCUS = VERT ? {x:.5, y:.5} : {x:.345, y:.45};
 const MEDIA = VERT ? 'media/v/' : 'media/';
 const stage = document.getElementById('stage'), film = document.getElementById('film'), mapimg = document.getElementById('mapimg');
 const pinsEl = document.getElementById('pins'), card = document.getElementById('card'), legend = document.getElementById('legend');
