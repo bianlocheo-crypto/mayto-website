@@ -145,9 +145,6 @@
     <div id="pins"></div>
     <div id="card" role="dialog" aria-live="polite"></div>
 
-    <div id="mapcopy">
-      <div class="k">Explora Mayto</div>
-    </div>
     <div id="legend"></div>
     <div id="swipe">← Desliza para explorar →</div>
   </div>
@@ -166,19 +163,19 @@ const PLACES = [
   {n:2,  name:"Mayto Airport", kind:"Pista privada", text:"Aterriza a 15 minutos de vuelo desde Puerto Vallarta.", x:.408, y:.344, vx:0.555, vy:0.339, url:"https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Leo%20Jim%C3%A9nez%2C%20Mayto%2C%20Jalisco", cta:"Abrir mapa"},
   {n:3,  name:"Libra Residences", kind:"Residencias", text:"Próximamente.", x:.349, y:.432, vx:0.297, vy:0.333, url:"", cta:"Link pendiente"},
   {n:4,  name:"MAJA Store", kind:"Tienda de ropa outdoor", text:"Tienda MAJA en el edificio circular junto a la pista.", x:.390, y:.383, vx:0.461, vy:0.347, url:"https://majasportswear.com/pages/guia-de-regalo", cta:"Ver tienda"},
-  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:.312, y:.466, vx:0.163, vy:0.313, url:"https://stayatmayto.com/#gym", cta:"Ver más"},
-  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.334, y:.470, vx:0.212, vy:0.344, url:"https://www.instagram.com/tate.mayto/", cta:"Instagram"},
+  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:.312, y:.496, vx:0.163, vy:0.313, url:"https://stayatmayto.com/#gym", cta:"Ver más"},
+  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.354, y:.504, vx:0.212, vy:0.344, url:"https://www.instagram.com/tate.mayto/", cta:"Instagram"},
   {n:7,  name:"Boutique Hotel", kind:"12 villas frente al mar", text:"Villas con techo de palapa a pasos de la playa.", x:.366, y:.494, vx:0.262, vy:0.401, url:"https://stayatmayto.com/#villas", cta:"Reservar"},
   {n:8,  name:"Beach Club", kind:"Alberca y club de playa", text:"Una alberca que mira al mar. Cinco kilómetros de playa.", x:.342, y:.513, vx:0.178, vy:0.386, url:"https://stayatmayto.com/#club", cta:"Ver beach club"},
   {n:9,  name:"Thacoalli", kind:"Tacos prehispánicos", text:"Próximamente.", x:.416, y:.452, vx:0.439, vy:0.431, url:"", cta:"Link pendiente"},
-  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"1.5 a 2 horas desde Puerto Vallarta.", x:.808, y:.396, vx:null, vy:null, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar"},
+  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"A 1:30 horas desde Puerto Vallarta.", x:.808, y:.396, vx:null, vy:null, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar"},
   {n:11, name:"Astrological Park Access", kind:"Acceso al parque", text:"La entrada al primer parque astrológico del mundo.", x:.786, y:.537, vx:null, vy:null, url:"https://www.instagram.com/astral.mayto", cta:"Instagram"},
   {n:12, name:"Parking", kind:"Estacionamiento", text:"Estacionamiento para visitantes del parque.", x:.648, y:.624, vx:0.797, vy:0.849, url:"", cta:"Sin link"}
 ];
 
 /* ---------- framing: cover-fit a 16:9 frame, pan toward the site on tall screens ---------- */
 /* phones (portrait) get the vertical Higgsfield set: 9:16 film + map with the runway running top to bottom */
-const VERT = matchMedia('(max-aspect-ratio: 4/5)').matches;
+const VERT = false;   // 2026-12-07: the user prefers the slanted 16:9 map on phones too (swipe to pan); the 9:16 set in media/v is unused
 const AR = VERT ? 9/16 : 16/9, FOCUS = VERT ? {x:.5, y:.5} : {x:.345, y:.45};
 const MEDIA = VERT ? 'media/v/' : 'media/';
 const stage = document.getElementById('stage'), film = document.getElementById('film'), mapimg = document.getElementById('mapimg');
@@ -318,7 +315,7 @@ function tick(){
   const arrived = shown > dur - 0.35;
   stage.classList.toggle('arrived', arrived); nav.classList.toggle('on-map', arrived);
   if (!arrived && active) close();
-  if (!arrived && !drag) panTarget = FOCUS.x;
+  if (!arrived && !drag) panTarget = 0.5 + (FOCUS.x - 0.5) * Math.min(1, tt / (dur - START));   // centred on the cloud opening, easing to the site as we land
   panCur += (panTarget - panCur) * 0.14;
   layout();
   requestAnimationFrame(tick);
