@@ -26,8 +26,9 @@
     --serif:"Gilda Display", Georgia, serif; --sans:"Nunito Sans", system-ui, sans-serif; --label:"Montserrat", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#ddd3d1;overflow:hidden;height:100%}   /* html colour is re-sampled from the image's top edge (Safari tints its status bar with it) */
-  body{background:transparent;color:var(--ink);font-family:var(--sans);overflow:hidden;height:100%}
+  /* the page is exactly one large-viewport tall: on iPhone it runs behind Safari's bottom bar, and a swipe up tucks the bars away */
+  html{background:#ddd3d1;overscroll-behavior:none}   /* colour re-sampled from the image's top edge (Safari tints its status bar with it) */
+  body{background:transparent;color:var(--ink);font-family:var(--sans);overscroll-behavior:none}
   a{color:inherit}
 
   /* ---------- loader ---------- */
@@ -54,9 +55,9 @@
   /* ---------- scroll stage ---------- */
   #hero{position:relative}
   /* the stage fills the LARGE viewport so on phones it runs under Safari's bars; UI sits inside the visible (dynamic) viewport */
-  #stage{position:absolute;left:0;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden;background:#ddd3d1;touch-action:pan-y}
+  #stage{position:relative;width:100%;height:100vh;height:100lvh;overflow:hidden;background:#ddd3d1;touch-action:pan-y}
   :root{--ui-bottom:0px}
-  @supports (height:100dvh){ :root{--ui-bottom:calc(100lvh - 100dvh)} }
+  @supports (height:100dvh){ :root{--ui-bottom:calc(100lvh - 100dvh + env(safe-area-inset-bottom, 0px))} }
   #swipe{display:none;position:absolute;left:50%;bottom:calc(76px + var(--ui-bottom));transform:translateX(-50%);white-space:nowrap;font:600 10px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(31,91,107,.75);padding:10px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .5s}
   @media (max-aspect-ratio:3/2){ #swipe{display:block} #stage.arrived:not([data-swiped]) #swipe{opacity:1;animation:nudge 2.2s 1s infinite} }
   @keyframes nudge{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 10px))}}
