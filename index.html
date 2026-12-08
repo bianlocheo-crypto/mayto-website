@@ -242,19 +242,39 @@ function close(){ active = null; card.classList.remove('show'); PLACES.forEach(q
 stage.addEventListener('click', e => { if (Date.now() - lastSwipe < 350) return; if (!card.contains(e.target)) close(); });
 
 /* ---------- loader: fetch film as a blob so scrubbing is instant ---------- */
-const fill = document.getElementById('ldfill');
-async function load(){
-  mapimg.src = MEDIA + 'mapa.jpg';
-  const res = await fetch(MEDIA + 'vuelo.mp4');
-  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), chunks = []; let got = 0;
-  for(;;){ const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; if (total) fill.style.setProperty('--p', (got/total*100)+'%'); }
-  film.src = URL.createObjectURL(new Blob(chunks, {type:'video/mp4'}));
-  await new Promise(r => film.addEventListener('loadeddata', r, {once:true}));
+const fill = document.getElementById('ldfill'), loaderEl = document.getElementById('loader');
+let started = false;
+function start(){            // runs once: hide the loader and start the scroll loop, whatever state the video is in
+  if (started) return; started = true;
   fill.style.setProperty('--p','100%');
-  setTimeout(() => document.getElementById('loader').classList.add('done'), 350);
+  setTimeout(() => loaderEl.classList.add('done'), 300);
   layout(); tick();
 }
-load().catch(() => { film.src = MEDIA + 'vuelo.mp4'; document.getElementById('loader').classList.add('done'); layout(); tick(); });
+setTimeout(start, 12000);    // safety net: never keep a visitor on the loader longer than 12 s
+function videoReady(){       // iPhone Safari may never fire 'loadeddata' on a paused video, so accept metadata too, and time out
+  return new Promise(r => {
+    ['loadedmetadata','loadeddata','canplay','error'].forEach(ev => film.addEventListener(ev, r, {once:true}));
+    setTimeout(r, 4000);
+    film.load();
+    const pr = film.play(); if (pr && pr.then) pr.then(() => film.pause()).catch(() => {});   // muted inline play nudges iOS to decode frames
+  });
+}
+async function load(){
+  mapimg.src = MEDIA + 'mapa.jpg';
+  try {
+    const res = await fetch(MEDIA + 'vuelo.mp4'); if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get('content-length') || 0; let blob;
+    if (res.body && res.body.getReader && total){
+      const reader = res.body.getReader(), chunks = []; let got = 0;
+      for(;;){ const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; fill.style.setProperty('--p', Math.min(95, got/total*100)+'%'); }
+      blob = new Blob(chunks, {type:'video/mp4'});
+    } else blob = await res.blob();
+    film.src = URL.createObjectURL(blob);
+  } catch (e) { film.src = MEDIA + 'vuelo.mp4'; }
+  await videoReady();
+  start();
+}
+load().catch(start);
 
 /* ---------- scroll → film time ---------- */
 const hero = document.getElementById('hero'), title = document.getElementById('title'), hint = document.getElementById('hint'), nav = document.getElementById('nav');
@@ -265,7 +285,7 @@ function tick(){
   const flight = Math.min(1, p / 0.82);               // last 18% of the scroll = resting on the map
   target = flight * (film.duration || 8);
   shown += (target - shown) * 0.18;
-  if (film.readyState >= 2 && Math.abs(film.currentTime - shown) > 0.01) film.currentTime = shown;
+  if (film.readyState >= 1 && !film.seeking && Math.abs(film.currentTime - shown) > 0.01) film.currentTime = shown;
   title.style.opacity = Math.max(0, 1 - p*7); title.style.transform = `translate(-50%,-50%) scale(${1 + p*1.6})`;
   hint.style.opacity = Math.max(0, .9 - p*12);
   const dur = film.duration || 8;
