@@ -96,6 +96,7 @@
     #legend button{white-space:nowrap;width:auto}
     #mapcopy{bottom:auto;top:84px}
     #card{left:12px !important;right:12px;width:auto;bottom:76px;top:auto !important}
+    #card.top{top:80px !important;bottom:auto}
   }
 
   /* placeholder next section */
@@ -126,7 +127,7 @@
   <div id="stage">
     <div id="frame">
       <video id="film" muted playsinline preload="auto"></video>
-      <img id="mapimg" src="media/mapa.jpg" alt="Plano ilustrado de Mayto: playa, pista de aterrizaje, residencias y pueblo">
+      <img id="mapimg" alt="Plano ilustrado de Mayto: playa, pista de aterrizaje, residencias y pueblo">
     </div>
 
     <div id="title">
@@ -156,22 +157,25 @@
 <script>
 /* ---------- places: x/y are fractions of the 16:9 map frame ---------- */
 const PLACES = [
-  {n:1,  name:"Aluna Residences", kind:"Residencias en preventa", text:"10 residencias frente al mar en una torre de 7 niveles. El Templo de Cáncer.", x:.263, y:.347, url:"https://alunabymayto.vercel.app", cta:"Ver sitio"},
-  {n:2,  name:"Mayto Airport", kind:"Pista privada", text:"Aterriza a 15 minutos de vuelo desde Puerto Vallarta.", x:.408, y:.344, url:"https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Leo%20Jim%C3%A9nez%2C%20Mayto%2C%20Jalisco", cta:"Abrir mapa"},
-  {n:3,  name:"Libra Residences", kind:"Residencias", text:"Próximamente.", x:.349, y:.432, url:"", cta:"Link pendiente"},
-  {n:4,  name:"MAJA Store", kind:"Tienda de ropa outdoor", text:"Tienda MAJA en el edificio circular junto a la pista.", x:.390, y:.383, url:"https://stayatmayto.com/#maja", cta:"Ver tienda"},
-  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:.312, y:.466, url:"https://stayatmayto.com/#gym", cta:"Ver más"},
-  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.334, y:.470, url:"https://stayatmayto.com/#tate", cta:"Ver restaurante"},
-  {n:7,  name:"Boutique Hotel", kind:"12 villas frente al mar", text:"Villas con techo de palapa a pasos de la playa.", x:.366, y:.494, url:"https://stayatmayto.com/#villas", cta:"Reservar"},
-  {n:8,  name:"Beach Club", kind:"Alberca y club de playa", text:"Una alberca que mira al mar. Cinco kilómetros de playa.", x:.342, y:.513, url:"https://stayatmayto.com/#club", cta:"Ver beach club"},
-  {n:9,  name:"Thacoalli", kind:"Tacos prehispánicos", text:"Próximamente.", x:.416, y:.452, url:"", cta:"Link pendiente"},
-  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"1.5 a 2 horas desde Puerto Vallarta.", x:.808, y:.396, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar"},
-  {n:11, name:"Astrological Park Access", kind:"Acceso al parque", text:"La entrada al primer parque astrológico del mundo.", x:.786, y:.537, url:"https://www.instagram.com/astral.mayto", cta:"Instagram"},
-  {n:12, name:"Parking", kind:"Estacionamiento", text:"Estacionamiento para visitantes del parque.", x:.648, y:.624, url:"", cta:"Sin link"}
+  {n:1,  name:"Aluna Residences", kind:"Residencias en preventa", text:"10 residencias frente al mar en una torre de 7 niveles. El Templo de Cáncer.", x:.263, y:.347, vx:0.192, vy:0.161, url:"https://alunabymayto.vercel.app", cta:"Ver sitio"},
+  {n:2,  name:"Mayto Airport", kind:"Pista privada", text:"Aterriza a 15 minutos de vuelo desde Puerto Vallarta.", x:.408, y:.344, vx:0.555, vy:0.339, url:"https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Leo%20Jim%C3%A9nez%2C%20Mayto%2C%20Jalisco", cta:"Abrir mapa"},
+  {n:3,  name:"Libra Residences", kind:"Residencias", text:"Próximamente.", x:.349, y:.432, vx:0.297, vy:0.333, url:"", cta:"Link pendiente"},
+  {n:4,  name:"MAJA Store", kind:"Tienda de ropa outdoor", text:"Tienda MAJA en el edificio circular junto a la pista.", x:.390, y:.383, vx:0.461, vy:0.347, url:"https://stayatmayto.com/#maja", cta:"Ver tienda"},
+  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:.312, y:.466, vx:0.163, vy:0.313, url:"https://stayatmayto.com/#gym", cta:"Ver más"},
+  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.334, y:.470, vx:0.212, vy:0.344, url:"https://stayatmayto.com/#tate", cta:"Ver restaurante"},
+  {n:7,  name:"Boutique Hotel", kind:"12 villas frente al mar", text:"Villas con techo de palapa a pasos de la playa.", x:.366, y:.494, vx:0.262, vy:0.401, url:"https://stayatmayto.com/#villas", cta:"Reservar"},
+  {n:8,  name:"Beach Club", kind:"Alberca y club de playa", text:"Una alberca que mira al mar. Cinco kilómetros de playa.", x:.342, y:.513, vx:0.178, vy:0.386, url:"https://stayatmayto.com/#club", cta:"Ver beach club"},
+  {n:9,  name:"Thacoalli", kind:"Tacos prehispánicos", text:"Próximamente.", x:.416, y:.452, vx:0.439, vy:0.431, url:"", cta:"Link pendiente"},
+  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"1.5 a 2 horas desde Puerto Vallarta.", x:.808, y:.396, vx:null, vy:null, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar"},
+  {n:11, name:"Astrological Park Access", kind:"Acceso al parque", text:"La entrada al primer parque astrológico del mundo.", x:.786, y:.537, vx:null, vy:null, url:"https://www.instagram.com/astral.mayto", cta:"Instagram"},
+  {n:12, name:"Parking", kind:"Estacionamiento", text:"Estacionamiento para visitantes del parque.", x:.648, y:.624, vx:0.797, vy:0.849, url:"", cta:"Sin link"}
 ];
 
 /* ---------- framing: cover-fit a 16:9 frame, pan toward the site on tall screens ---------- */
-const AR = 16/9, FOCUS = {x:.345, y:.45};
+/* phones (portrait) get the vertical Higgsfield set: 9:16 film + map with the runway running top to bottom */
+const VERT = matchMedia('(max-aspect-ratio: 4/5)').matches;
+const AR = VERT ? 9/16 : 16/9, FOCUS = VERT ? {x:.45, y:.5} : {x:.345, y:.45};
+const MEDIA = VERT ? 'media/v/' : 'media/';
 const stage = document.getElementById('stage'), film = document.getElementById('film'), mapimg = document.getElementById('mapimg');
 const pinsEl = document.getElementById('pins'), card = document.getElementById('card'), legend = document.getElementById('legend');
 function layout(){
@@ -202,7 +206,9 @@ addEventListener('pointercancel', () => drag = null);
 let active = null;
 PLACES.forEach(p => {
   const b = document.createElement('button');
-  b.className = 'pin'; b.style.left = p.x*100+'%'; b.style.top = p.y*100+'%';
+  const px = VERT ? p.vx : p.x, py = VERT ? p.vy : p.y;
+  b.className = 'pin'; b.style.left = px*100+'%'; b.style.top = py*100+'%'; if (px == null) b.hidden = true;
+  p.px = px;
   b.style.transitionDelay = (p.n*0.05)+'s';
   b.innerHTML = `<b>${p.n}</b>`; b.setAttribute('aria-label', p.name);
   b.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && open(p));
@@ -216,7 +222,7 @@ PLACES.forEach(p => {
 });
 function open(p){
   active = p;
-  if (canPan()) panTarget = clampPan(p.x);
+  if (canPan() && p.px != null) panTarget = clampPan(p.px);
   PLACES.forEach(q => { q.el.classList.toggle('active', q===p); q.el.classList.toggle('dim', q!==p); q.li.classList.toggle('active', q===p); });
   const link = p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">${p.cta} ↗</a>` : `<span class="go off">${p.cta}</span>`;
   card.innerHTML = `<button class="x" aria-label="Cerrar">×</button><div class="k">${String(p.n).padStart(2,'0')} · ${p.kind}</div><h3>${p.name}</h3><p>${p.text}</p>${link}`;
@@ -227,6 +233,8 @@ function open(p){
   if (x + 290 > s.width) x = r.left - s.left - 284;
   y = Math.max(80, Math.min(y, s.height - 230));
   card.style.left = x+'px'; card.style.top = y+'px';
+  const pr = p.el.hidden ? null : p.el.getBoundingClientRect();
+  card.classList.toggle('top', !!pr && pr.top > stage.clientHeight * 0.55);
   card.classList.add('show');
 }
 function close(){ active = null; card.classList.remove('show'); PLACES.forEach(q => { q.el.classList.remove('active','dim'); q.li.classList.remove('active'); }); }
@@ -235,7 +243,8 @@ stage.addEventListener('click', e => { if (Date.now() - lastSwipe < 350) return;
 /* ---------- loader: fetch film as a blob so scrubbing is instant ---------- */
 const fill = document.getElementById('ldfill');
 async function load(){
-  const res = await fetch('media/vuelo.mp4');
+  mapimg.src = MEDIA + 'mapa.jpg';
+  const res = await fetch(MEDIA + 'vuelo.mp4');
   const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), chunks = []; let got = 0;
   for(;;){ const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; if (total) fill.style.setProperty('--p', (got/total*100)+'%'); }
   film.src = URL.createObjectURL(new Blob(chunks, {type:'video/mp4'}));
@@ -244,7 +253,7 @@ async function load(){
   setTimeout(() => document.getElementById('loader').classList.add('done'), 350);
   layout(); tick();
 }
-load().catch(() => { film.src = 'media/vuelo.mp4'; document.getElementById('loader').classList.add('done'); layout(); tick(); });
+load().catch(() => { film.src = MEDIA + 'vuelo.mp4'; document.getElementById('loader').classList.add('done'); layout(); tick(); });
 
 /* ---------- scroll → film time ---------- */
 const hero = document.getElementById('hero'), title = document.getElementById('title'), hint = document.getElementById('hint'), nav = document.getElementById('nav');
