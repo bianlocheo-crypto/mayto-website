@@ -41,11 +41,6 @@
 
   /* ---------- nav: cream bar, gold menu icon left, logo centred, dark Reservar right ---------- */
   nav{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top, 0px) + 10px) clamp(14px,4vw,48px) 10px;background:var(--cream);border-bottom:1px solid var(--gold2);color:var(--brown)}
-  .burger{justify-self:start;position:relative;width:44px;height:40px;margin-left:-8px;border:0;background:none;cursor:pointer}
-  .burger i{position:absolute;left:8px;width:28px;height:1.5px;background:var(--gold2);transition:top .3s, transform .3s}
-  .burger i:nth-child(1){top:15px} .burger i:nth-child(2){top:24px}
-  nav.menu-open .burger i:nth-child(1){top:19.5px;transform:rotate(45deg)}
-  nav.menu-open .burger i:nth-child(2){top:19.5px;transform:rotate(-45deg)}
   .brand{justify-self:center;display:block;line-height:0;text-decoration:none;color:inherit}
   .brand .logo{height:16px;width:auto;display:block}
   .nav-r{justify-self:end;display:flex;gap:22px;align-items:center}
@@ -55,8 +50,9 @@
   .lang button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:6px 0 5px;border-bottom:1.5px solid transparent;opacity:.75}
   .lang button.on{border-bottom-color:var(--gold2);opacity:1}
   .lang span{opacity:.6}
-  .nav-r .lang{display:none}
-  @media (min-width:760px){ .brand .logo{height:20px} .nav-r .lang{display:flex} .btn{padding:12px 20px} }
+  .nav-lang{justify-self:start;font-size:13px}
+  .nav-lang button{padding:10px 2px 8px}
+  @media (min-width:760px){ .brand .logo{height:20px} .btn{padding:12px 20px} }
 
   /* ---------- scroll stage ---------- */
   #hero{position:relative}
@@ -152,10 +148,9 @@
 <div id="loader"><div class="ld-word"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg><span id="ldfill"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg></span></div></div>
 
 <nav id="nav">
-  <button class="burger" id="burger" type="button" data-i18n-aria="menu" aria-label="Menú" aria-controls="menu"><i></i><i></i></button>
+  <div class="lang nav-lang"><button type="button" data-lang="es">ES</button><span>|</span><button type="button" data-lang="en">EN</button></div>
   <a class="brand" href="#" aria-label="Mãyto"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg></a>
   <div class="nav-r">
-    <div class="lang"><button type="button" data-lang="es">ES</button><span>|</span><button type="button" data-lang="en">EN</button></div>
     <a class="btn" href="https://stayatmayto.com/#reservar" data-i18n="book">Reservar</a>
   </div>
 </nav>
@@ -368,16 +363,10 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   setLang(l);
 })();
 
-/* ---------- menu icon: scrolls to the dark section below the map, turns into × while it is on screen ---------- */
-const menuEl = document.getElementById('menu'), burger = document.getElementById('burger');
+/* ---------- top bar height (cards and the lower section keep clear of it) ---------- */
 const navEl = document.getElementById('nav');
 function setNavH(){ document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); }
 setNavH(); addEventListener('resize', setNavH);
-burger.addEventListener('click', () => {
-  if (navEl.classList.contains('menu-open')) scrollTo({top:0, behavior:'smooth'});
-  else scrollTo({top:menuEl.getBoundingClientRect().top + scrollY - navEl.offsetHeight, behavior:'smooth'});   // land just under the top bar
-});
-new IntersectionObserver(([e]) => navEl.classList.toggle('menu-open', e.intersectionRatio > 0.35), {threshold:[0, .35, .6, 1]}).observe(menuEl);
 
 /* ---------- scroll → film time ---------- */
 const hero = document.getElementById('hero'), title = document.getElementById('title'), hint = document.getElementById('hint'), nav = document.getElementById('nav');
