@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mãyto Header Demo</title>
+<title>Mãyto</title>
 <meta name="description" content="Desciende desde las nubes hasta Mayto y explora cada lugar del primer parque astrológico del mundo.">
 <meta property="og:title" content="Mãyto">
 <meta property="og:description" content="Desciende desde las nubes hasta Mayto y explora cada lugar.">
 <meta property="og:image" content="/media/og.jpg">
-<meta name="theme-color" content="#ddd3d1">
+<meta name="theme-color" content="#fdf3e3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,11 +23,12 @@
 <style>
   :root{
     --ink:#2b2a24; --paper:#f6f0e4; --sand:#e9dcc2; --sea:#1f5b6b; --gold:#b08a4a;
+    --cream:#fdf3e3; --brown:#33250f; --gold2:#c9a45c; --navh:53px;
     --serif:"Gilda Display", Georgia, serif; --sans:"Nunito Sans", system-ui, sans-serif; --label:"Montserrat", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   /* the page is exactly one large-viewport tall: on iPhone it runs behind Safari's bottom bar, and a swipe up tucks the bars away */
-  html{background:#ddd3d1;overscroll-behavior:none}   /* colour re-sampled from the image's top edge (Safari tints its status bar with it) */
+  html{background:var(--cream);overscroll-behavior:none}   /* the cream top bar sits under the status bar, so Safari tints it cream */
   body{background:transparent;color:var(--ink);font-family:var(--sans);overscroll-behavior:none}
   a{color:inherit}
 
@@ -38,19 +39,24 @@
   .ld-word .logo{width:100%;height:auto;display:block}
   .ld-word span{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .3s}
 
-  /* ---------- nav ---------- */
-  nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:max(22px, calc(env(safe-area-inset-top, 0px) + 10px)) clamp(18px,4vw,48px) 22px;color:#fff;transition:color .5s, background .5s;text-shadow:0 1px 12px rgba(40,50,70,.5)}
-  nav.on-map{text-shadow:0 0 10px rgba(246,240,228,.9),0 0 3px rgba(246,240,228,.9)}
-  nav.on-map{color:var(--ink)}
-  .brand{display:block;line-height:0;text-decoration:none;color:inherit}
-  .brand .logo{height:20px;width:auto;display:block;filter:drop-shadow(0 1px 8px rgba(40,50,70,.35))}
-  nav.on-map .brand .logo{filter:drop-shadow(0 0 6px rgba(246,240,228,.95))}
-  .links{display:flex;gap:28px;font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-  .links a{text-decoration:none;opacity:.85}
-  .links a:hover{opacity:1}
-  .nav-r{display:flex;gap:18px;align-items:center;font-family:var(--label);font-size:11px;letter-spacing:.16em}
-  .btn{border:1px solid currentColor;padding:10px 18px;border-radius:999px;text-decoration:none;text-transform:uppercase}
-  @media (max-width:900px){.links{display:none}}
+  /* ---------- nav: cream bar, gold menu icon left, logo centred, dark Reservar right ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top, 0px) + 10px) clamp(14px,4vw,48px) 10px;background:var(--cream);border-bottom:1px solid var(--gold2);color:var(--brown)}
+  .burger{justify-self:start;position:relative;width:44px;height:40px;margin-left:-8px;border:0;background:none;cursor:pointer}
+  .burger i{position:absolute;left:8px;width:28px;height:1.5px;background:var(--gold2);transition:top .3s, transform .3s}
+  .burger i:nth-child(1){top:15px} .burger i:nth-child(2){top:24px}
+  nav.menu-open .burger i:nth-child(1){top:19.5px;transform:rotate(45deg)}
+  nav.menu-open .burger i:nth-child(2){top:19.5px;transform:rotate(-45deg)}
+  .brand{justify-self:center;display:block;line-height:0;text-decoration:none;color:inherit}
+  .brand .logo{height:16px;width:auto;display:block}
+  .nav-r{justify-self:end;display:flex;gap:22px;align-items:center}
+  .btn{display:inline-block;background:var(--brown);color:var(--cream);font:500 11px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;text-decoration:none;transition:background .2s}
+  .btn:hover{background:#4a3719}
+  .lang{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--label);letter-spacing:.16em}
+  .lang button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:6px 0 5px;border-bottom:1.5px solid transparent;opacity:.75}
+  .lang button.on{border-bottom-color:var(--gold2);opacity:1}
+  .lang span{opacity:.6}
+  .nav-r .lang{display:none}
+  @media (min-width:760px){ .brand .logo{height:20px} .nav-r .lang{display:flex} .btn{padding:12px 20px} }
 
   /* ---------- scroll stage ---------- */
   #hero{position:relative}
@@ -92,7 +98,7 @@
   #card p{font-size:13.5px;line-height:1.5;color:#5a554a}
   #card .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--label);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff;padding:10px 14px;border-radius:999px}
   #card .go.off{background:#cfc6b4;color:#6a6355;pointer-events:none}
-  #card .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:18px;cursor:pointer;color:#8a8170}
+  #card .x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;background:none;font-size:18px;cursor:pointer;color:#8a8170}
 
   /* intro text + legend on the map */
   #mapcopy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(20px,5vh,48px);max-width:360px;opacity:0;transform:translateY(12px);transition:opacity .7s .3s, transform .7s .3s;pointer-events:none}
@@ -110,17 +116,34 @@
     #legend{top:auto;bottom:calc(12px + var(--ui-bottom));left:12px;right:12px;transform:translateY(16px);display:flex;overflow-x:auto;padding:8px;gap:4px;scrollbar-width:none}
     #stage.arrived #legend{transform:none}
     #legend button{white-space:nowrap;width:auto}
-    #mapcopy{bottom:auto;top:84px}
+    #mapcopy{bottom:auto;top:calc(var(--navh) + 12px)}
     #card{left:12px !important;right:12px;width:auto;bottom:calc(76px + var(--ui-bottom));top:auto !important}
-    #card.top{top:80px !important;bottom:auto}
+    #card.top{top:calc(var(--navh) + 12px) !important;bottom:auto}
   }
 
-  /* placeholder next section */
-  .next{padding:120px clamp(18px,6vw,80px);background:var(--paper)}
-  .next .k{font-family:var(--label);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-  .next h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,56px);margin:10px 0 14px;max-width:16ch}
-  .next p{max-width:56ch;line-height:1.6;color:#5a554a}
-  .demo-tag{position:fixed;left:12px;top:76px;z-index:30;font:600 9px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;background:#2b2a24;color:#fff;padding:6px 9px;border-radius:999px;opacity:.7}
+  /* ---------- lower section: dark numbered menu, Reservar, contact, language ---------- */
+  #menu{position:relative;background:var(--brown);color:var(--cream);padding:clamp(18px,3vh,90px) clamp(26px,6vw,80px) calc(40px + env(safe-area-inset-bottom, 0px));overflow:hidden;scroll-margin-top:var(--navh)}
+  #menu .wrap{position:relative;max-width:1180px;margin:0 auto;display:grid;gap:36px}
+  #menu ol{position:relative;z-index:1;list-style:none}
+  #menu li a{display:grid;grid-template-columns:clamp(46px,5vw,64px) 1fr;align-items:baseline;padding:11px 0 10px;border-bottom:1px solid rgba(201,164,92,.6);text-decoration:none;color:var(--cream)}
+  #menu li a b{font:600 11px/1 var(--label);letter-spacing:.14em;color:var(--gold2)}
+  #menu li a span{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.5vw,34px);line-height:1.1;transition:transform .3s, color .3s}
+  #menu li a:hover span{color:#f1d9a6;transform:translateX(6px)}
+  #menu aside{position:relative;z-index:1;display:flex;flex-direction:column;gap:13px;font-size:15px}
+  #menu aside .book{display:block;background:var(--cream);color:var(--brown);text-align:center;font:600 13px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;padding:21px 16px;text-decoration:none;margin-bottom:22px;transition:background .2s}
+  #menu aside .book:hover{background:#fff}
+  #menu aside a{color:var(--cream);text-decoration:none}
+  #menu aside small{font-size:13px;opacity:.9}
+  #menu aside .lang{margin-top:24px}
+  #menu .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(201,164,92,.35);color:var(--gold2);font:500 10px/1 var(--label);letter-spacing:.2em;text-transform:uppercase}
+  #menu .foot .logo{height:14px;width:auto;color:var(--cream);opacity:.85}
+  .stars{position:absolute;z-index:0;right:-4%;top:32%;width:min(340px,72vw);height:auto;color:var(--gold2);opacity:.55;pointer-events:none}
+  @media (min-width:960px){
+    #menu{padding-top:clamp(40px,8vh,90px)}
+    #menu .wrap{grid-template-columns:1.35fr 1fr;gap:90px;align-items:end}
+    #menu .foot{grid-column:1 / -1;margin-top:10px}
+    .stars{right:30%;top:8%;width:380px;opacity:.55}
+  }
 </style>
 </head>
 <body>
@@ -129,15 +152,12 @@
 <div id="loader"><div class="ld-word"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg><span id="ldfill"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg></span></div></div>
 
 <nav id="nav">
+  <button class="burger" id="burger" type="button" data-i18n-aria="menu" aria-label="Menú" aria-controls="menu"><i></i><i></i></button>
   <a class="brand" href="#" aria-label="Mãyto"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg></a>
-  <div class="links">
-    <a href="https://stayatmayto.com/#lugar">El lugar</a>
-    <a href="https://stayatmayto.com/#villas">Villas</a>
-    <a href="https://stayatmayto.com/#tate">Restaurante</a>
-    <a href="https://stayatmayto.com/#aluna">Residencias</a>
-    <a href="https://stayatmayto.com/#llegar">Cómo llegar</a>
+  <div class="nav-r">
+    <div class="lang"><button type="button" data-lang="es">ES</button><span>|</span><button type="button" data-lang="en">EN</button></div>
+    <a class="btn" href="https://stayatmayto.com/#reservar" data-i18n="book">Reservar</a>
   </div>
-  <div class="nav-r"><span>ES | EN</span><a class="btn" href="https://stayatmayto.com/#reservar">Reservar</a></div>
 </nav>
 
 <section id="hero">
@@ -149,15 +169,30 @@
 
     <div id="title">
       <h1><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg></h1>
-      <p>El primer parque astrológico del mundo</p>
+      <p data-i18n="sub">El primer parque astrológico del mundo</p>
     </div>
-    <div id="hint">Toca para descender<i></i></div>
+    <div id="hint"><span data-i18n="hint">Toca para descender</span><i></i></div>
 
     <div id="pins"></div>
     <div id="card" role="dialog" aria-live="polite"></div>
 
     <div id="legend"></div>
-    <div id="swipe">← Desliza para explorar →</div>
+    <div id="swipe" data-i18n="swipe">← Desliza para explorar →</div>
+  </div>
+</section>
+
+<section id="menu" aria-label="Menú">
+  <div class="wrap">
+    <svg class="stars" viewBox="0 0 320 330" aria-hidden="true"><path d="M118,40 L262,34 M118,40 L112,168 M262,34 L300,212 M112,168 L158,200 M112,168 L92,232 M92,232 L54,262 M54,262 L12,250 M300,212 L250,300 M158,200 L300,212" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><path d="M118,23 L121.1,36.9 L135,40 L121.1,43.1 L118,57 L114.9,43.1 L101,40 L114.9,36.9Z M112,156 L114.2,165.8 L124,168 L114.2,170.2 L112,180 L109.8,170.2 L100,168 L109.8,165.8Z M54,254 L55.4,260.6 L62,262 L55.4,263.4 L54,270 L52.6,263.4 L46,262 L52.6,260.6Z M250,294 L251.1,298.9 L256,300 L251.1,301.1 L250,306 L248.9,301.1 L244,300 L248.9,298.9Z" fill="currentColor"/><path d="M265.0,34.0 L282.0,34.0 M264.8,35.1 L273.1,38.6 M264.1,36.1 L276.1,48.1 M263.1,36.8 L266.6,45.1 M262.0,37.0 L262.0,54.0 M260.9,36.8 L257.4,45.1 M259.9,36.1 L247.9,48.1 M259.2,35.1 L250.9,38.6 M259.0,34.0 L242.0,34.0 M259.2,32.9 L250.9,29.4 M259.9,31.9 L247.9,19.9 M260.9,31.2 L257.4,22.9 M262.0,31.0 L262.0,14.0 M263.1,31.2 L266.6,22.9 M264.1,31.9 L276.1,19.9 M264.8,32.9 L273.1,29.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="262" cy="34" r="3.2" fill="currentColor"/><circle cx="92" cy="232" r="3.2" fill="currentColor"/><circle cx="12" cy="250" r="2.4" fill="currentColor"/><circle cx="158" cy="200" r="2.2" fill="currentColor"/><circle cx="300" cy="212" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="300" cy="212" r="7" fill="currentColor" opacity=".8"/></svg>
+    <ol id="menulist"></ol>
+    <aside>
+      <a class="book" href="https://stayatmayto.com/#reservar" data-i18n="book">Reservar</a>
+      <a href="mailto:info@mayto.com">info@mayto.com</a>
+      <a href="tel:+525646962734">+52 56 4696 2734</a>
+      <small>Cabo Corrientes, Costalegre, Jalisco</small>
+      <div class="lang"><button type="button" data-lang="es">ES</button><span>|</span><button type="button" data-lang="en">EN</button></div>
+    </aside>
+    <div class="foot"><svg class="logo" viewBox="10 10 3098 593" role="img" aria-label="Mãyto"><use href="#mlogo"/></svg><span>© 2026 Mãyto</span></div>
   </div>
 </section>
 
@@ -165,18 +200,18 @@
 <script>
 /* ---------- places: x/y are fractions of the 16:9 map frame ---------- */
 const PLACES = [
-  {n:1,  name:"Aluna Residences", kind:"Residencias en preventa", text:"10 residencias frente al mar en una torre de 7 niveles. El Templo de Cáncer.", x:0.249, y:0.383, vx:0.192, vy:0.161, url:"https://alunabymayto.vercel.app", cta:"Ver sitio"},
-  {n:2,  name:"Mayto Airport", kind:"Pista privada", text:"Aterriza a 15 minutos de vuelo desde Puerto Vallarta.", x:.408, y:.344, vx:0.555, vy:0.339, url:"https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Leo%20Jim%C3%A9nez%2C%20Mayto%2C%20Jalisco", cta:"Abrir mapa"},
-  {n:3,  name:"Libra Residences", kind:"Residencias", text:"Próximamente.", x:0.3, y:0.48, vx:0.297, vy:0.333, url:"", cta:"Link pendiente"},
-  {n:4,  name:"MAJA Store", kind:"Tienda de ropa outdoor", text:"Tienda MAJA en el edificio circular junto a la pista.", x:0.39, y:0.41, vx:0.461, vy:0.347, url:"https://majasportswear.com/pages/guia-de-regalo", cta:"Ver tienda"},
-  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:0.319, y:0.523, vx:0.163, vy:0.313, url:"https://stayatmayto.com/#gym", cta:"Ver más"},
-  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.354, y:.504, vx:0.212, vy:0.344, url:"https://www.instagram.com/tate.mayto/", cta:"Instagram"},
-  {n:7,  name:"Boutique Hotel", kind:"12 villas frente al mar", text:"Villas con techo de palapa a pasos de la playa.", x:0.392, y:0.46, vx:0.262, vy:0.401, url:"https://stayatmayto.com/#villas", cta:"Reservar"},
-  {n:8,  name:"Beach Club", kind:"Alberca y club de playa", text:"Una alberca que mira al mar. Cinco kilómetros de playa.", x:0.356, y:0.54, vx:0.178, vy:0.386, url:"https://stayatmayto.com/#club", cta:"Ver beach club"},
-  {n:9,  name:"Thacoalli", kind:"Tacos prehispánicos", text:"Próximamente.", x:.416, y:.452, vx:0.439, vy:0.431, url:"", cta:"Link pendiente"},
-  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"A 1:30 horas desde Puerto Vallarta.", x:.808, y:.396, vx:null, vy:null, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar"},
-  {n:11, name:"Astrological Park Access", kind:"Acceso al parque", text:"La entrada al primer parque astrológico del mundo.", x:.786, y:.537, vx:null, vy:null, url:"https://www.instagram.com/astral.mayto", cta:"Instagram"},
-  {n:12, name:"Parking", kind:"Estacionamiento", text:"Estacionamiento para visitantes del parque.", x:.648, y:.624, vx:0.797, vy:0.849, url:"", cta:"Sin link"}
+  {n:1,  name:"Aluna Residences", kind:"Residencias en preventa", text:"10 residencias frente al mar en una torre de 7 niveles. El Templo de Cáncer.", x:0.249, y:0.383, vx:0.192, vy:0.161, url:"https://alunabymayto.vercel.app", cta:"Ver sitio", en:{"kind": "Residences on presale", "text": "10 oceanfront residences in a 7-level tower. The Temple of Cancer.", "cta": "Visit site"}},
+  {n:2,  name:"Mayto Airport", kind:"Pista privada", text:"Aterriza a 15 minutos de vuelo desde Puerto Vallarta.", x:.408, y:.344, vx:0.555, vy:0.339, url:"https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Leo%20Jim%C3%A9nez%2C%20Mayto%2C%20Jalisco", cta:"Abrir mapa", en:{"kind": "Private airstrip", "text": "Land 15 minutes by air from Puerto Vallarta.", "cta": "Open map"}},
+  {n:3,  name:"Libra Residences", kind:"Residencias", text:"Próximamente.", x:0.3, y:0.48, vx:0.297, vy:0.333, url:"", cta:"Link pendiente", en:{"kind": "Residences", "text": "Coming soon.", "cta": "Link pending"}},
+  {n:4,  name:"MAJA Store", kind:"Tienda de ropa outdoor", text:"Tienda MAJA en el edificio circular junto a la pista.", x:0.39, y:0.41, vx:0.461, vy:0.347, url:"https://majasportswear.com/pages/guia-de-regalo", cta:"Ver tienda", en:{"kind": "Outdoor clothing store", "text": "The MAJA store in the round building beside the airstrip.", "cta": "Visit store"}},
+  {n:5,  name:"Olympo Wellness", kind:"Gimnasio y bienestar", text:"Gimnasio frente al mar bajo velas de tela.", x:0.319, y:0.523, vx:0.163, vy:0.313, url:"https://stayatmayto.com/#gym", cta:"Ver más", en:{"kind": "Gym & wellness", "text": "An oceanfront gym under fabric sails.", "cta": "See more"}},
+  {n:6,  name:"Tatē Restaurant", kind:"Pacific Ritual Kitchen", text:"Cocina del chef Paco Ruano, frente al Pacífico.", x:.354, y:.504, vx:0.212, vy:0.344, url:"https://www.instagram.com/tate.mayto/", cta:"Instagram", en:{"kind": "Pacific Ritual Kitchen", "text": "Chef Paco Ruano's cooking, facing the Pacific.", "cta": "Instagram"}},
+  {n:7,  name:"Boutique Hotel", kind:"12 villas frente al mar", text:"Villas con techo de palapa a pasos de la playa.", x:0.392, y:0.46, vx:0.262, vy:0.401, url:"https://stayatmayto.com/#villas", cta:"Reservar", en:{"kind": "12 oceanfront villas", "text": "Palapa-roofed villas steps from the beach.", "cta": "Book"}},
+  {n:8,  name:"Beach Club", kind:"Alberca y club de playa", text:"Una alberca que mira al mar. Cinco kilómetros de playa.", x:0.3365, y:0.5135, vx:0.178, vy:0.386, url:"https://stayatmayto.com/#club", cta:"Ver beach club", en:{"kind": "Pool & beach club", "text": "A pool that looks out to sea. Five kilometres of beach.", "cta": "See beach club"}},
+  {n:9,  name:"Thacoalli", kind:"Tacos prehispánicos", text:"Próximamente.", x:.416, y:.452, vx:0.439, vy:0.431, url:"", cta:"Link pendiente", en:{"kind": "Pre-Hispanic tacos", "text": "Coming soon.", "cta": "Link pending"}},
+  {n:10, name:"Puerto Vallarta Road", kind:"Por carretera", text:"A 1:30 horas desde Puerto Vallarta.", x:.808, y:.396, vx:null, vy:null, url:"https://stayatmayto.com/#llegar", cta:"Cómo llegar", en:{"kind": "By road", "text": "1 hour 30 minutes from Puerto Vallarta.", "cta": "Getting here"}},
+  {n:11, name:"Astrological Park Access", kind:"Acceso al parque", text:"La entrada al primer parque astrológico del mundo.", x:.786, y:.537, vx:null, vy:null, url:"https://www.instagram.com/mayto.life/", cta:"Instagram", en:{"kind": "Park entrance", "text": "The entrance to the world's first astrological park.", "cta": "Instagram"}},
+  {n:12, name:"Parking", kind:"Estacionamiento", text:"Estacionamiento para visitantes del parque.", x:.648, y:.624, vx:0.797, vy:0.849, url:"", cta:"Sin link", en:{"kind": "Parking", "text": "Parking for park visitors.", "cta": "No link"}}
 ];
 
 /* ---------- framing: cover-fit a 16:9 frame, pan toward the site on tall screens ---------- */
@@ -232,14 +267,14 @@ function open(p){
   active = p;
   if (canPan() && p.px != null) panTarget = clampPan(p.px);
   PLACES.forEach(q => { q.el.classList.toggle('active', q===p); q.el.classList.toggle('dim', q!==p); q.li.classList.toggle('active', q===p); });
-  const link = p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">${p.cta} ↗</a>` : `<span class="go off">${p.cta}</span>`;
-  card.innerHTML = `<button class="x" aria-label="Cerrar">×</button><div class="k">${String(p.n).padStart(2,'0')} · ${p.kind}</div><h3>${p.name}</h3><p>${p.text}</p>${link}`;
+  const link = p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">${L(p,'cta')} ↗</a>` : `<span class="go off">${L(p,'cta')}</span>`;
+  card.innerHTML = `<button class="x" aria-label="${T('close')}">×</button><div class="k">${String(p.n).padStart(2,'0')} · ${L(p,'kind')}</div><h3>${p.name}</h3><p>${L(p,'text')}</p>${link}`;
   card.querySelector('.x').onclick = close;
   // place card beside the pin
   const r = p.el.getBoundingClientRect(), s = stage.getBoundingClientRect();
   let x = r.right - s.left + 14, y = r.top - s.top - 30;
   if (x + 290 > s.width) x = r.left - s.left - 284;
-  y = Math.max(80, Math.min(y, s.height - 230));
+  y = Math.max(nav.offsetHeight + 12, Math.min(y, s.height - 230));
   card.style.left = x+'px'; card.style.top = y+'px';
   const pr = p.el.hidden ? null : p.el.getBoundingClientRect();
   card.classList.toggle('top', !!pr && pr.top > stage.clientHeight * 0.55);
@@ -293,24 +328,56 @@ async function load(){
 }
 load().catch(start);
 
-/* ---------- browser-bar colour: sample the top edge of what is on screen ---------- */
-const edgeCv = document.createElement('canvas'); edgeCv.width = 8; edgeCv.height = 1;
-const edgeCx = edgeCv.getContext('2d', {willReadFrequently:true}); let lastEdge = '';
-function sampleEdge(){
-  const useMap = +mapimg.style.opacity >= .5 && mapimg.complete && mapimg.naturalWidth;
-  const src = useMap ? mapimg : film, sw = useMap ? mapimg.naturalWidth : film.videoWidth, sh = useMap ? mapimg.naturalHeight : film.videoHeight;
-  if (!sw || (!useMap && film.readyState < 2)) return;
-  const L = parseFloat(pinsEl.style.left) || 0, Wd = parseFloat(pinsEl.style.width) || stage.clientWidth;
-  const x0 = Math.max(0, -L / Wd * sw), x1 = Math.min(sw, (-L + stage.clientWidth) / Wd * sw);
-  try {
-    edgeCx.drawImage(src, x0, 0, x1 - x0, sh * 0.025, 0, 0, 8, 1);
-    const d = edgeCx.getImageData(0, 0, 8, 1).data; let r = 0, g = 0, b = 0;
-    for (let i = 0; i < 32; i += 4){ r += d[i]; g += d[i+1]; b += d[i+2]; }
-    const c = `rgb(${r >> 3},${g >> 3},${b >> 3})`;
-    if (c !== lastEdge){ lastEdge = c; document.documentElement.style.backgroundColor = c; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = c; }
-  } catch (e) {}
+
+
+/* ---------- ES / EN ---------- */
+const I18N = {
+  es:{ sub:"El primer parque astrológico del mundo", hint:"Toca para descender", swipe:"← Desliza para explorar →", book:"Reservar", menu:"Menú", close:"Cerrar",
+       mapAlt:"Plano ilustrado de Mayto: playa, pista de aterrizaje, residencias y pueblo", desc:"Desciende desde las nubes hasta Mayto y explora cada lugar del primer parque astrológico del mundo." },
+  en:{ sub:"The world's first astrological park", hint:"Tap to descend", swipe:"← Swipe to explore →", book:"Book", menu:"Menu", close:"Close",
+       mapAlt:"Illustrated plan of Mayto: beach, airstrip, residences and village", desc:"Descend from the clouds to Mayto and explore every place in the world's first astrological park." }
+};
+const MENU = [
+  ["#lugar","El lugar","The place"], ["#llegar","Cómo llegar","Getting here"], ["#villas","Las villas","The villas"],
+  ["#club","Alberca y beach club","Pool & beach club"], ["#tate","Restaurante Tatē","Tatē Restaurant"], ["#maja","Tienda MAJA","MAJA Store"],
+  ["#shop","Mayto Shop","Mayto Shop"], ["#aluna","Aluna Residences","Aluna Residences"], ["#medios","En los medios","In the press"], ["#contacto","Contacto","Contact"]
+];
+let lang = 'es';
+const T = k => I18N[lang][k];
+const L = (p, k) => lang === 'en' && p.en ? p.en[k] : p[k];
+function setLang(l){
+  lang = l === 'en' ? 'en' : 'es';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = T(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
+  document.getElementById('menu').setAttribute('aria-label', T('menu'));
+  mapimg.alt = T('mapAlt');
+  const md = document.querySelector('meta[name=description]'); if (md) md.content = T('desc');
+  document.getElementById('menulist').innerHTML = MENU.map((m, i) =>
+    `<li><a href="https://stayatmayto.com/${m[0]}"><b>${String(i + 1).padStart(2, '0')}</b><span>${lang === 'en' ? m[2] : m[1]}</span></a></li>`).join('');
+  document.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  try { localStorage.setItem('mayto-lang', lang); } catch (e) {}
+  try { const u = new URL(location.href); if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch (e) {}
+  if (active) open(active);
 }
-setInterval(sampleEdge, 250);
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+(function(){
+  let l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mayto-lang'); } catch (e) {}
+  if (!l) l = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  setLang(l);
+})();
+
+/* ---------- menu icon: scrolls to the dark section below the map, turns into × while it is on screen ---------- */
+const menuEl = document.getElementById('menu'), burger = document.getElementById('burger');
+const navEl = document.getElementById('nav');
+function setNavH(){ document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px'); }
+setNavH(); addEventListener('resize', setNavH);
+burger.addEventListener('click', () => {
+  if (navEl.classList.contains('menu-open')) scrollTo({top:0, behavior:'smooth'});
+  else scrollTo({top:menuEl.getBoundingClientRect().top + scrollY - navEl.offsetHeight, behavior:'smooth'});   // land just under the top bar
+});
+new IntersectionObserver(([e]) => navEl.classList.toggle('menu-open', e.intersectionRatio > 0.35), {threshold:[0, .35, .6, 1]}).observe(menuEl);
 
 /* ---------- scroll → film time ---------- */
 const hero = document.getElementById('hero'), title = document.getElementById('title'), hint = document.getElementById('hint'), nav = document.getElementById('nav');
